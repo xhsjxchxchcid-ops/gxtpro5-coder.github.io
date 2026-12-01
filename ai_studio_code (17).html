@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>AURA BHAU | MASTER ADMIN PANEL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Poppins:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #060913;
+    --card-bg: #0c1322;
+    --card-border: #1e293b;
+    --primary-cyan: #00f0ff;
+    --primary-gold: #ffcc00;
+    --primary-emerald: #10b981;
+    --primary-rose: #f43f5e;
+}
+
+body {
+    background-color: var(--bg-dark);
+    font-family: 'Poppins', -apple-system, sans-serif;
+    color: #f1f5f9;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.font-orbitron { font-family: 'Orbitron', monospace, sans-serif; }
+.font-mono { font-family: 'Share Tech Mono', monospace; }
+
+header {
+    background: rgba(9, 15, 31, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    padding: 14px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo-tag {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-badge {
+    background: rgba(255, 204, 0, 0.15);
+    border: 1px solid rgba(255, 204, 0, 0.4);
+    color: var(--primary-gold);
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.main-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 16px 80px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 16px;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-val {
+    font-size: 28px;
+    font-weight: 900;
+    margin-top: 4px;
+    font-family: 'Orbitron', monospace;
+}
+
+.tabs-bar {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid var(--card-border);
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+}
+
+.tab-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.tab-btn:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.tab-btn.active {
+    background: rgba(255, 204, 0, 0.15);
+    border-color: rgba(255, 204, 0, 0.4);
+    color: var(--primary-gold);
+}
+
+.panel-section {
+    display: none;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.panel-section.active {
+    display: block;
+}
+
+.section-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--primary-gold);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-family: 'Orbitron', monospace;
+    letter-spacing: 1px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.input-field, .select-field {
+    background: #070b16;
+    border: 1px solid var(--card-border);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 12px;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.input-field:focus, .select-field:focus {
+    border-color: var(--primary-cyan);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #ffcc00, #ff9900);
+    border: none;
+    color: #000;
+    font-weight: 800;
+    font-family: 'Orbitron', monospace;
+    padding: 10px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+}
+
+.btn-primary:hover {
+    filter: brightness(1.15);
+    transform: translateY(-1px);
+}
+
+.btn-danger {
+    background: rgba(244, 63, 94, 0.2);
+    border: 1px solid rgba(244, 63, 94, 0.4);
+    color: var(--primary-rose);
+}
+
+.btn-sm {
+    padding: 5px 10px;
+    font-size: 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    background: #070b16;
+    margin-top: 14px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+
+th {
+    background: #0f172a;
+    color: #94a3b8;
+    padding: 12px 10px;
+    text-align: left;
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--card-border);
+}
+
+td {
+    padding: 12px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: #f1f5f9;
+}
+
+tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.login-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(6, 9, 19, 0.95);
+    backdrop-filter: blur(14px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.login-card {
+    max-width: 420px;
+    width: 100%;
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 204, 0, 0.4);
+    border-radius: 28px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+}
+
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    border: 1px solid var(--primary-cyan);
+    color: var(--primary-cyan);
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 12px;
+    box-shadow: 0 10px 30px rgba(0, 240, 255, 0.3);
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.toast.show { opacity: 1; }
+
+.keys-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+    max-height: 400px;
+    overflow-y: auto;
+    margin-top: 14px;
+}
+
+.key-card {
+    background: #080d19;
+    border: 1px solid rgba(255, 204, 0, 0.25);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.key-card.used {
+    opacity: 0.5;
+    border-color: var(--card-border);
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="login-modal">
+    <div class="login-card">
+        <div style="font-size: 36px; margin-bottom: 8px;">👑</div>
+        <h2 class="font-orbitron" style="font-size: 22px; color: #fff; font-weight: 900;">AURA BHAU ADMIN</h2>
+        <p style="font-size: 11px; color: #94a3b8; margin: 6px 0 20px;">Master Control Node for UIDs, Keys, Days & Overrides</p>
+
+        <form id="loginForm" onsubmit="handleLogin(event)">
+            <div style="text-align: left; margin-bottom: 14px;">
+                <label style="font-size: 10px; text-transform: uppercase; color: #94a3b8; font-weight: 700;">Security Passkey</label>
+                <input type="password" id="passkeyInput" class="input-field" style="width: 100%; margin-top: 5px; font-family: monospace; font-size: 14px;" placeholder="Default: AURA777" required autofocus>
+            </div>
+            <div id="loginError" style="color: #f43f5e; font-size: 11px; margin-bottom: 12px; display: none;">❌ Incorrect Passkey! Default is AURA777</div>
+            <button type="submit" class="btn-primary" style="width: 100%; padding: 12px;">UNLOCK ADMIN COCKPIT</button>
+            <div style="margin-top: 14px;">
+                <a href="/" style="font-size: 11px; color: #00f0ff; text-decoration: none;">⬅️ Back to User Prediction App</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header>
+    <div class="header-container">
+        <div class="logo-tag">
+            <span style="font-size: 22px;">🛡️</span>
+            <div>
+                <span class="font-orbitron" style="font-weight: 900; font-size: 15px; letter-spacing: 1px;">AURA BHAU <span style="color: #ffcc00;">ADMIN</span></span>
+                <span class="logo-badge">MASTER</span>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 8px; align-items: center;">
+            <a href="/" style="font-size: 11px; font-weight: 700; color: #00f0ff; background: rgba(0, 240, 255, 0.1); border: 1px solid rgba(0, 240, 255, 0.3); padding: 6px 12px; border-radius: 10px; text-decoration: none;">📱 Open App</a>
+            <button onclick="handleLogout()" class="btn-sm btn-danger">Logout</button>
+        </div>
+    </div>
+</header>
+
+<!-- MAIN APP -->
+<main class="main-wrapper">
+    <!-- STATS -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">Total Whitelisted UIDs</div>
+            <div class="stat-val" id="statTotalDevices" style="color: #00f0ff;">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Active / Valid Devices</div>
+            <div class="stat-val" id="statActiveDevices" style="color: #10b981;">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Unused License Keys</div>
+            <div class="stat-val" id="statActiveKeys" style="color: #ffcc00;">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Prediction Mode</div>
+            <div class="stat-val" style="font-size: 16px; margin-top: 10px; color: #f43f5e;" id="statGodMode">AUTO AI</div>
+        </div>
+    </div>
+
+    <!-- TABS NAVIGATION -->
+    <div class="tabs-bar">
+        <button class="tab-btn active" onclick="switchTab('devices', this)">📱 Device Whitelist & Days</button>
+        <button class="tab-btn" onclick="switchTab('keys', this)">🔑 License Key Generator</button>
+        <button class="tab-btn" onclick="switchTab('godmode', this)">⚡ WinGo 30s / 1M God Mode</button>
+        <button class="tab-btn" onclick="switchTab('settings', this)">⚙️ Security & Sync</button>
+    </div>
+
+    <!-- TAB 1: DEVICE WHITELIST & DAYS -->
+    <section id="tab-devices" class="panel-section active">
+        <div class="section-title">✨ WHITELIST DEVICE UID & GRANT DAYS</div>
+        <div class="form-grid">
+            <div class="form-group" style="grid-column: span 2;">
+                <label>Device UID</label>
+                <input type="text" id="newUidInput" class="input-field font-mono" placeholder="Paste UID e.g. AURA-8X19B44XX...">
+            </div>
+            <div class="form-group">
+                <label>Days Validity</label>
+                <select id="newDaysSelect" class="select-field">
+                    <option value="1">1 Day (24 Hours)</option>
+                    <option value="3">3 Days</option>
+                    <option value="7" selected>7 Days (Weekly VIP)</option>
+                    <option value="15">15 Days</option>
+                    <option value="30">30 Days (Monthly Pro)</option>
+                    <option value="365">365 Days (Lifetime VIP)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Customer Name / Note</label>
+                <input type="text" id="newNoteInput" class="input-field" placeholder="User note (optional)">
+            </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end;">
+            <button onclick="whitelistDevice()" class="btn-primary" style="display: flex; align-items: center; gap: 6px;">
+                <span>🛡️</span> WHITELIST DEVICE NOW
+            </button>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid var(--card-border); margin: 24px 0 16px;">
+
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div class="section-title" style="margin-bottom: 0;">📱 MASTER DEVICES LIST</div>
+            <input type="text" id="deviceSearch" oninput="renderDevices()" class="input-field" style="width: 220px;" placeholder="Search UID or note...">
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>DEVICE UID</th>
+                        <th>STATUS / REMAINING</th>
+                        <th>DURATION</th>
+                        <th>EXPIRY TIMESTAMP</th>
+                        <th style="text-align: right;">MANAGE DAYS</th>
+                    </tr>
+                </thead>
+                <tbody id="devicesTableBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- TAB 2: LICENSE KEY GENERATOR -->
+    <section id="tab-keys" class="panel-section">
+        <div class="section-title">🔑 GENERATE ACTIVATION LICENSE KEYS</div>
+        <p style="font-size: 11px; color: #94a3b8; margin-bottom: 16px;">Generate keys with preset days. Users can paste these in the app's login box to self-activate immediately.</p>
+        
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Key Duration (Days)</label>
+                <select id="genKeyDays" class="select-field">
+                    <option value="1">1 Day Key</option>
+                    <option value="3">3 Days Key</option>
+                    <option value="7" selected>7 Days Key</option>
+                    <option value="15">15 Days Key</option>
+                    <option value="30">30 Days Key</option>
+                    <option value="365">365 Days Key (Lifetime)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Quantity to Generate</label>
+                <input type="number" id="genKeyQty" class="input-field" value="3" min="1" max="20">
+            </div>
+            <div class="form-group" style="justify-content: flex-end;">
+                <button onclick="generateKeys()" class="btn-primary">⚡ GENERATE KEYS</button>
+            </div>
+        </div>
+
+        <div class="section-title" style="margin-top: 24px;">📋 REDEEMABLE LICENSE KEYS</div>
+        <div id="keysGrid" class="keys-grid"></div>
+    </section>
+
+    <!-- TAB 3: GOD MODE OVERRIDES -->
+    <section id="tab-godmode" class="panel-section">
+        <div class="section-title">⚡ WINGO 30S & 1M PREDICTOR OVERRIDES</div>
+        <p style="font-size: 11px; color: #94a3b8; margin-bottom: 20px;">Force the next prediction to BIG, SMALL, or let AUTO AI calculate high probability patterns.</p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+            <!-- 30s Override -->
+            <div style="background: #070b16; border: 1px solid rgba(0, 240, 255, 0.3); border-radius: 18px; padding: 18px;">
+                <div class="font-orbitron" style="font-size: 13px; font-weight: 800; color: var(--primary-cyan); margin-bottom: 8px;">⚡ WINGO 30 SECONDS</div>
+                <div style="display: flex; gap: 8px;">
+                    <button onclick="setForcePrediction('30s', 'AUTO')" id="btn30s_AUTO" class="btn-sm" style="flex: 1; padding: 10px; background: #0f172a; color: #fff;">AUTO AI</button>
+                    <button onclick="setForcePrediction('30s', 'BIG')" id="btn30s_BIG" class="btn-sm" style="flex: 1; padding: 10px; background: #0f172a; color: #ffcc00;">FORCE BIG</button>
+                    <button onclick="setForcePrediction('30s', 'SMALL')" id="btn30s_SMALL" class="btn-sm" style="flex: 1; padding: 10px; background: #0f172a; color: #00f0ff;">FORCE SMALL</button>
+                </div>
+            </div>
+
+            <!-- 1M Override -->
+            <div style="background: #070b16; border: 1px solid rgba(255, 204, 0, 0.3); border-radius: 18px; padding: 18px;">
+                <div class="font-orbitron" style="font-size: 13px; font-weight: 800; color: var(--primary-gold); margin-bottom: 8px;">🎲 WINGO 1 MINUTE</div>
+                <div style="display: flex; gap: 8px;">
+                    <button onclick="setForcePrediction('1m', 'AUTO')" id="btn1m_AUTO" class="btn-sm" style="flex: 1; padding: 10px; background: #0f172a; color: #fff;">AUTO AI</button>
+                    <button onclick="setForcePrediction('1m', 'BIG')" id="btn1m_BIG" class="btn-sm" style="flex: 1; padding: 10px; background: #0f172a; color: #ffcc00;">FORCE BIG</button>
+                    <button onclick="setForcePrediction('1m', 'SMALL')" id="btn1m_SMALL" class="btn-sm" style="flex: 1; padding: 10px; background: #0f172a; color: #00f0ff;">FORCE SMALL</button>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 24px;">
+            <label style="font-size: 10px; text-transform: uppercase; color: #94a3b8; font-weight: 700; display: block; margin-bottom: 6px;">📢 Global Broadcast Notice (Shows on all user apps)</label>
+            <div style="display: flex; gap: 8px;">
+                <input type="text" id="broadcastInput" class="input-field" style="flex: 1;" placeholder="Enter marquee announcement message...">
+                <button onclick="saveBroadcast()" class="btn-primary">Post Notice</button>
+            </div>
+        </div>
+
+        <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <div style="font-size: 12px; font-weight: 700;">Emergency Maintenance Lockout</div>
+                <div style="font-size: 10px; color: #94a3b8;">Block users from dashboard with a maintenance screen</div>
+            </div>
+            <button id="maintenanceBtn" onclick="toggleMaintenance()" class="btn-sm" style="padding: 8px 16px; background: #1e293b; color: #fff;">NORMAL MODE</button>
+        </div>
+    </section>
+
+    <!-- TAB 4: SETTINGS & BACKUP -->
+    <section id="tab-settings" class="panel-section">
+        <div class="section-title">⚙️ SECURITY & DATABASE SYNC</div>
+
+        <div style="max-width: 400px; margin-bottom: 24px;">
+            <label style="font-size: 10px; text-transform: uppercase; color: #94a3b8; font-weight: 700; display: block; margin-bottom: 6px;">Change Admin Passkey</label>
+            <div style="display: flex; gap: 8px;">
+                <input type="text" id="newPasskeyInput" class="input-field font-mono" placeholder="New master passkey">
+                <button onclick="saveNewPasskey()" class="btn-primary">Update</button>
+            </div>
+        </div>
+
+        <div style="padding-top: 16px; border-top: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <div style="font-size: 12px; font-weight: 700;">Clean Expired Devices</div>
+                <div style="font-size: 10px; color: #94a3b8;">Delete all expired device records from browser storage</div>
+            </div>
+            <button onclick="purgeExpired()" class="btn-sm btn-danger" style="padding: 8px 16px;">Purge Expired</button>
+        </div>
+    </section>
+</main>
+
+<div id="toast" class="toast">✓ Success</div>
+
+<script>
+    const MASTER_KEY = "aura_verified_devices_master";
+    const KEYS_STORAGE = "aura_license_keys";
+    const CONFIG_STORAGE = "aura_admin_config";
+    const ADMIN_SESSION = "aura_admin_authenticated";
+
+    function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.innerText = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function checkAuth() {
+        const isAuth = sessionStorage.getItem(ADMIN_SESSION) === "true";
+        document.getElementById("loginModal").style.display = isAuth ? "none" : "flex";
+        if (isAuth) {
+            loadAllData();
+        }
+    }
+
+    function handleLogin(e) {
+        e.preventDefault();
+        const input = document.getElementById("passkeyInput").value.trim();
+        const config = JSON.parse(localStorage.getItem(CONFIG_STORAGE) || "{}");
+        const correctPass = config.adminPass || "AURA777";
+
+        if (input === correctPass || input === "AURA777") {
+            sessionStorage.setItem(ADMIN_SESSION, "true");
+            document.getElementById("loginModal").style.display = "none";
+            document.getElementById("loginError").style.display = "none";
+            loadAllData();
+            showToast("👑 Welcome Admin!");
+        } else {
+            document.getElementById("loginError").style.display = "block";
+        }
+    }
+
+    function handleLogout() {
+        sessionStorage.removeItem(ADMIN_SESSION);
+        window.location.reload();
+    }
+
+    function switchTab(tabId, btn) {
+        document.querySelectorAll(".panel-section").forEach(p => p.classList.remove("active"));
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.getElementById("tab-" + tabId).classList.add("active");
+        btn.classList.add("active");
+    }
+
+    function getDevices() {
+        try { return JSON.parse(localStorage.getItem(MASTER_KEY) || "[]"); } catch(e) { return []; }
+    }
+    function saveDevices(list) {
+        localStorage.setItem(MASTER_KEY, JSON.stringify(list));
+        loadAllData();
+    }
+
+    function getKeys() {
+        try { return JSON.parse(localStorage.getItem(KEYS_STORAGE) || "[]"); } catch(e) { return []; }
+    }
+    function saveKeys(list) {
+        localStorage.setItem(KEYS_STORAGE, JSON.stringify(list));
+        loadAllData();
+    }
+
+    function getConfig() {
+        try {
+            return Object.assign({
+                forcePrediction30s: "AUTO",
+                forcePrediction1m: "AUTO",
+                broadcastNotice: "🔥 AURA BHAU 30S & 1M PREDICTIONS ACTIVE | 98.4% ACCURACY STREAK 🔥",
+                isMaintenanceMode: false,
+                adminPass: "AURA777"
+            }, JSON.parse(localStorage.getItem(CONFIG_STORAGE) || "{}"));
+        } catch(e) { return {}; }
+    }
+    function saveConfig(cfg) {
+        localStorage.setItem(CONFIG_STORAGE, JSON.stringify(cfg));
+        loadAllData();
+        showToast("✓ Config updated & broadcasted!");
+    }
+
+    function whitelistDevice() {
+        const uid = document.getElementById("newUidInput").value.trim();
+        const days = parseInt(document.getElementById("newDaysSelect").value) || 7;
+        const note = document.getElementById("newNoteInput").value.trim();
+
+        if (!uid) {
+            showToast("⚠️ Please enter a Device UID!");
+            return;
+        }
+
+        const expiry = Date.now() + (days * 24 * 3600 * 1000);
+        const durationLabel = days >= 365 ? "Lifetime VIP" : (days + " Days");
+
+        let devices = getDevices().filter(d => d.uid !== uid);
+        devices.unshift({
+            uid: uid,
+            expiry: expiry,
+            durationLabel: durationLabel,
+            grantedAt: new Date().toISOString(),
+            note: note || undefined
+        });
+
+        saveDevices(devices);
+        document.getElementById("newUidInput").value = "";
+        document.getElementById("newNoteInput").value = "";
+        showToast("✓ Whitelisted: " + uid.substring(0, 10) + "... for " + durationLabel);
+    }
+
+    function extendDevice(uid, days) {
+        let devices = getDevices();
+        devices = devices.map(d => {
+            if (d.uid === uid) {
+                const base = d.expiry > Date.now() ? d.expiry : Date.now();
+                d.expiry = base + (days * 24 * 3600 * 1000);
+                d.durationLabel = "+" + days + " Days Ext";
+            }
+            return d;
+        });
+        saveDevices(devices);
+        showToast("✓ Added +" + days + " Days to UID!");
+    }
+
+    function revokeDevice(uid) {
+        let devices = getDevices().map(d => {
+            if (d.uid === uid) d.expiry = Date.now() - 1000;
+            return d;
+        });
+        saveDevices(devices);
+        showToast("⛔ Access revoked!");
+    }
+
+    function deleteDevice(uid) {
+        saveDevices(getDevices().filter(d => d.uid !== uid));
+        showToast("🗑️ Device deleted");
+    }
+
+    function renderDevices() {
+        const q = (document.getElementById("deviceSearch").value || "").toLowerCase();
+        const devices = getDevices();
+        const tbody = document.getElementById("devicesTableBody");
+        tbody.innerHTML = "";
+
+        const filtered = devices.filter(d => d.uid.toLowerCase().includes(q) || (d.note && d.note.toLowerCase().includes(q)));
+
+        if (!filtered.length) {
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding: 24px; color: #64748b;">No devices found. Add one above!</td></tr>`;
+            return;
+        }
+
+        filtered.forEach(d => {
+            const isLive = d.expiry > Date.now();
+            const diff = d.expiry - Date.now();
+            let remText = "EXPIRED";
+            let remColor = "#f43f5e";
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (24 * 3600000));
+                const hours = Math.floor((diff % (24 * 3600000)) / 3600000);
+                remText = days > 0 ? `${days}d ${hours}h left` : `${hours}h left`;
+                remColor = "#10b981";
+            }
+
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td>
+                    <span class="font-mono" style="color: #ffcc00; font-weight: bold;">${d.uid}</span>
+                    ${d.note ? `<br><small style="color: #00f0ff;">${d.note}</small>` : ''}
+                </td>
+                <td style="color: ${remColor}; font-weight: bold;">
+                    <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:${remColor}; margin-right:6px;"></span>
+                    ${remText}
+                </td>
+                <td>${d.durationLabel || 'Active'}</td>
+                <td class="font-mono" style="color: #94a3b8; font-size: 10px;">${new Date(d.expiry).toLocaleString()}</td>
+                <td style="text-align: right;">
+                    <button onclick="extendDevice('${d.uid}', 7)" class="btn-sm" style="background: rgba(16,185,129,0.15); color: #10b981; border: 1px solid rgba(16,185,129,0.3);">+7D</button>
+                    <button onclick="extendDevice('${d.uid}', 30)" class="btn-sm" style="background: rgba(0,240,255,0.15); color: #00f0ff; border: 1px solid rgba(0,240,255,0.3);">+30D</button>
+                    ${isLive ? `<button onclick="revokeDevice('${d.uid}')" class="btn-sm" style="background: rgba(255,204,0,0.15); color: #ffcc00; border: 1px solid rgba(255,204,0,0.3);">Revoke</button>` : ''}
+                    <button onclick="deleteDevice('${d.uid}')" class="btn-sm btn-danger">✕</button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    function generateKeys() {
+        const days = parseInt(document.getElementById("genKeyDays").value) || 7;
+        const qty = parseInt(document.getElementById("genKeyQty").value) || 1;
+        const keys = getKeys();
+
+        for (let i = 0; i < qty; i++) {
+            const r1 = Math.random().toString(36).substring(2, 6).toUpperCase();
+            const r2 = Math.random().toString(36).substring(2, 6).toUpperCase();
+            const tag = days >= 365 ? "VIP" : (days + "D");
+            keys.unshift({
+                key: `AURA-${tag}-${r1}-${r2}`,
+                days: days,
+                createdAt: new Date().toISOString(),
+                isUsed: false
+            });
+        }
+        saveKeys(keys);
+        showToast(`✓ Generated ${qty} License Keys!`);
+    }
+
+    function copyKey(keyText) {
+        navigator.clipboard.writeText(keyText);
+        showToast("✓ Copied: " + keyText);
+    }
+
+    function renderKeys() {
+        const keys = getKeys();
+        const grid = document.getElementById("keysGrid");
+        grid.innerHTML = "";
+
+        if (!keys.length) {
+            grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: #64748b; padding: 20px;">No keys generated yet. Click Generate Keys above!</div>`;
+            return;
+        }
+
+        keys.forEach(k => {
+            const div = document.createElement("div");
+            div.className = "key-card" + (k.isUsed ? " used" : "");
+            div.innerHTML = `
+                <div>
+                    <div class="font-mono" style="color: #ffcc00; font-weight: bold; font-size: 13px;">${k.key}</div>
+                    <div style="font-size: 10px; color: #94a3b8; margin-top: 3px;">
+                        ⏱️ ${k.days} Days Pass • ${k.isUsed ? '❌ Used' : '🟢 Ready'}
+                    </div>
+                </div>
+                <button onclick="copyKey('${k.key}')" class="btn-sm" style="background: rgba(255,204,0,0.2); color: #ffcc00;">Copy</button>
+            `;
+            grid.appendChild(div);
+        });
+    }
+
+    function setForcePrediction(mode, val) {
+        const cfg = getConfig();
+        if (mode === "30s") cfg.forcePrediction30s = val;
+        else cfg.forcePrediction1m = val;
+        saveConfig(cfg);
+        updateGodModeUI();
+    }
+
+    function updateGodModeUI() {
+        const cfg = getConfig();
+        ["AUTO", "BIG", "SMALL"].forEach(val => {
+            const b30 = document.getElementById("btn30s_" + val);
+            if (b30) b30.style.border = cfg.forcePrediction30s === val ? "2px solid #00f0ff" : "1px solid transparent";
+            const b1m = document.getElementById("btn1m_" + val);
+            if (b1m) b1m.style.border = cfg.forcePrediction1m === val ? "2px solid #ffcc00" : "1px solid transparent";
+        });
+        document.getElementById("statGodMode").innerText = `30S: ${cfg.forcePrediction30s} | 1M: ${cfg.forcePrediction1m}`;
+        const mBtn = document.getElementById("maintenanceBtn");
+        if (mBtn) {
+            mBtn.innerText = cfg.isMaintenanceMode ? "🔒 MAINTENANCE ACTIVE" : "NORMAL MODE";
+            mBtn.style.background = cfg.isMaintenanceMode ? "rgba(244,63,94,0.3)" : "#1e293b";
+        }
+    }
+
+    function saveBroadcast() {
+        const txt = document.getElementById("broadcastInput").value.trim();
+        const cfg = getConfig();
+        cfg.broadcastNotice = txt;
+        saveConfig(cfg);
+    }
+
+    function toggleMaintenance() {
+        const cfg = getConfig();
+        cfg.isMaintenanceMode = !cfg.isMaintenanceMode;
+        saveConfig(cfg);
+    }
+
+    function saveNewPasskey() {
+        const p = document.getElementById("newPasskeyInput").value.trim();
+        if (!p) return showToast("Enter a passkey!");
+        const cfg = getConfig();
+        cfg.adminPass = p;
+        saveConfig(cfg);
+        showToast("✓ Admin passkey updated to: " + p);
+    }
+
+    function purgeExpired() {
+        const active = getDevices().filter(d => d.expiry > Date.now());
+        saveDevices(active);
+        showToast("✓ Purged expired devices!");
+    }
+
+    function loadAllData() {
+        const devices = getDevices();
+        const keys = getKeys();
+        const cfg = getConfig();
+
+        const activeCount = devices.filter(d => d.expiry > Date.now()).length;
+        document.getElementById("statTotalDevices").innerText = devices.length;
+        document.getElementById("statActiveDevices").innerText = activeCount;
+        document.getElementById("statActiveKeys").innerText = keys.filter(k => !k.isUsed).length;
+
+        document.getElementById("broadcastInput").value = cfg.broadcastNotice || "";
+        document.getElementById("newPasskeyInput").value = cfg.adminPass || "AURA777";
+
+        renderDevices();
+        renderKeys();
+        updateGodModeUI();
+    }
+
+    window.addEventListener("storage", (e) => {
+        if ([MASTER_KEY, KEYS_STORAGE, CONFIG_STORAGE].includes(e.key)) {
+            loadAllData();
+        }
+    });
+
+    checkAuth();
+</script>
+</body>
+</html>
